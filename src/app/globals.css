@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/*
+ * Visual language: near-black page, white paper cards outlined in black with
+ * hard offset shadows (neo-brutalist), one indigo accent. On the black page
+ * the hard shadows are indigo; inside a white card they go back to black.
+ */
+@theme inline {
+  --font-sans: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-ink: #111111;
+  --color-cream: #fdf0dc;
+  --color-paper: #fffaf1;
+  --color-accent: #4f46e5;
+  --color-accent-dark: #3f37c9;
+  --color-accent-light: #8b85ff;
+  --color-night: #0c0c0e;
+}
+
+:root {
+  color-scheme: dark;
+  /* hard-shadow colour for things sitting directly on the black page */
+  --shadow: #4f46e5;
+}
+
+body {
+  background: #0c0c0e;
+  color: #f5f3ef;
+}
+
+/* Hard-shadow, black-outlined surfaces */
+.brutal {
+  border: 2px solid #111;
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+.brutal-sm {
+  border: 2px solid #111;
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+/* anything inside a white card uses the classic black shadow */
+.brutal *,
+.brutal-sm *,
+.paper * {
+  --shadow: #111;
+}
+.brutal-press {
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.brutal-press:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.brutal-press:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+/* Light surfaces (white cards, pills, the phone screen) keep dark text on the
+   black page. In the components layer, so a text-* utility can still override. */
+@layer components {
+  .brutal,
+  .brutal-sm,
+  .paper {
+    color: #111;
+  }
+}
+
+/* The one accent: indigo (kept as .brand-gradient so all buttons pick it up) */
+.brand-gradient {
+  background: #4f46e5;
+}
+.text-brand-gradient,
+.text-brand-gradient-dark {
+  color: #4f46e5;
+}
+
+/* Subtle paper grain dots */
+.paper-dots {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- 3D scenes (pure CSS) ---------- */
+.scene {
+  perspective: 800px;
+}
+.rotor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.spin-shield {
+  animation: spin-shield 7s ease-in-out infinite;
+}
+@keyframes spin-shield {
+  0%,
+  100% {
+    transform: rotateY(-32deg) rotateX(10deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(32deg) rotateX(-6deg) translateY(-12px);
+  }
+}
+.sway-phone {
+  animation: sway-phone 8s ease-in-out infinite;
+}
+@keyframes sway-phone {
+  0%,
+  100% {
+    transform: rotateY(-24deg) rotateX(8deg) rotateZ(4deg) translateY(0);
+  }
+  50% {
+    transform: rotateY(-8deg) rotateX(4deg) rotateZ(2deg) translateY(-14px);
+  }
+}
+.bob {
+  animation: bob 6s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-4deg);
+  }
+}
+.ground-shadow {
+  animation: ground 7s ease-in-out infinite;
+}
+@keyframes ground {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.8);
+    opacity: 0.12;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f3e6d0 25%, #fbf3e6 37%, #f3e6d0 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.scan-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(79, 70, 229, 0.7), transparent);
+  animation: scan 1.6s ease-in-out infinite;
+}
+
+.timeline-line::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 8px;
+  bottom: 8px;
+  width: 0;
+  border-left: 2px dashed rgba(255, 255, 255, 0.28);
+}
+
+textarea::placeholder,
+input::placeholder {
+  color: #8a8172;
+}
+
+::selection {
+  background: #c7d2fe;
+}
+
+/* Logo: the eye blinks now and then; the alert dot gives a small nudge */
+.logo-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-blink 5s ease-in-out infinite;
+}
+@keyframes logo-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+.logo-alert {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-alert 5s ease-in-out infinite;
+}
+@keyframes logo-alert {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  74% {
+    transform: rotate(-14deg) scale(1.12);
+  }
+  78% {
+    transform: rotate(12deg) scale(1.12);
+  }
+  82% {
+    transform: rotate(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-blink,
+  .logo-alert,
+  .spin-shield,
+  .sway-phone,
+  .bob,
+  .ground-shadow {
+    animation: none;
+  }
+}
